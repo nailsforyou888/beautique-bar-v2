@@ -4,6 +4,12 @@
 # To remove a photo from the gallery, delete its entry here (the image files can stay).
 # drive_id = the Google Drive file it came from (the weekly Tuesday task uses it to never post the same photo twice).
 photos:
+- file: spider-web-stiletto
+  width: 1518
+  height: 1600
+  caption: Spider web stiletto
+  drive_id: 1gc87I6Ju79zX1KWHQAzsqdawRDZupm1J
+  added: '2026-12-01'
 - file: pink-stiletto-with-black-bows
   width: 1200
   height: 1600
