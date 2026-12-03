@@ -84,10 +84,45 @@
     const sec = a.closest('section[id]');
     return sec ? sec.id : 'body';
   };
+  // ---- Ad click ID hand-off to Fresha (all pages) ---------------------------------------------
+  // Bookings finish on fresha.com, a different site. The Google Ads click ID that arrives on our page (?gclid=, or
+  // gbraid / wbraid on some iPhones) does not travel there by itself, so Fresha's Google Ads tag cannot tie the booking
+  // to the ad click, above all in Safari. Fresha's booking page stores a gclid it finds in its URL (checked 3 Dec 2026),
+  // so: remember the ID for this visit and add it to a Fresha link at the moment it is clicked.
+  // Visitors who did not come from an ad get the plain link. bb_link below keeps the plain link too.
+  const AD_KEYS = ['gclid', 'gbraid', 'wbraid'];
+  const adIds = (() => {
+    const ok = v => typeof v === 'string' && /^[\w.-]{10,400}$/.test(v);
+    let ids = {};
+    try { const s = JSON.parse(sessionStorage.getItem('bb_ad') || '{}'); AD_KEYS.forEach(k => { if (ok(s[k])) ids[k] = s[k]; }); } catch (e) {}
+    let fresh = false;
+    try { const q = new URLSearchParams(location.search); AD_KEYS.forEach(k => { const v = q.get(k); if (ok(v)) { ids[k] = v; fresh = true; } }); } catch (e) {}
+    if (fresh) { try { sessionStorage.setItem('bb_ad', JSON.stringify(ids)); } catch (e) {} }
+    // Later page or later visit: Google's own first-party cookie from the conversion linker, "GCL.<time>.<gclid>".
+    if (!ids.gclid) { const m = document.cookie.match(/(?:^|; )_gcl_aw=GCL\.\d+\.([\w.-]{10,400})/); if (m) ids.gclid = m[1]; }
+    return ids;
+  })();
+  const withAdIds = url => {
+    if (!AD_KEYS.some(k => adIds[k])) return url;
+    try {
+      const u = new URL(url, location.href);
+      if (!/(^|\.)fresha\.com$/i.test(u.hostname)) return url;
+      AD_KEYS.forEach(k => { if (adIds[k] && !u.searchParams.has(k)) u.searchParams.set(k, adIds[k]); });
+      return u.toString();
+    } catch (e) { return url; }
+  };
+  const handOff = ev => {
+    const a = ev.target.closest && ev.target.closest('a[href]');
+    if (a && /fresha\.com/i.test(a.getAttribute('href'))) a.href = withAdIds(a.href);
+  };
+  document.addEventListener('auxclick', handOff, true);       // middle click
+  document.addEventListener('contextmenu', handOff, true);    // "open in new tab"
+
   document.addEventListener('click', ev => {
     const a = ev.target.closest && ev.target.closest('a[href]');
     if (!a) return;
     const href = a.getAttribute('href');
+    if (/fresha\.com/i.test(href)) a.href = withAdIds(a.href);
     const kind = /wa\.me\//i.test(href) ? 'whatsapp' : /fresha\.com/i.test(href) ? 'book' : /^tel:/i.test(href) ? 'call' : /^sms:/i.test(href) ? 'text'
       : /google\.[^/]+\/maps|maps\.google\.|maps\.app\.goo\.gl|goo\.gl\/maps/i.test(href) ? 'directions' : /^mailto:/i.test(href) ? 'email' : null;
     if (!kind) return;
