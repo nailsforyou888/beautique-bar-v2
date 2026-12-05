@@ -88,7 +88,9 @@
   // Bookings finish on fresha.com, a different site. The Google Ads click ID that arrives on our page (?gclid=, or
   // gbraid / wbraid on some iPhones) does not travel there by itself, so Fresha's Google Ads tag cannot tie the booking
   // to the ad click, above all in Safari. Fresha's booking page stores a gclid it finds in its URL (checked 3 Dec 2026),
-  // so: remember the ID for this visit and add it to a Fresha link at the moment it is clicked.
+  // so: remember the ID and add it to a Fresha link at the moment it is clicked.
+  // It is kept for this visit (sessionStorage) and for 30 days on this device (localStorage, same length as the Google Ads
+  // click window), so someone who clicks an ad today and books in a new tab or on another day is still counted.
   // Visitors who did not come from an ad get the plain link. bb_link below keeps the plain link too.
   const AD_KEYS = ['gclid', 'gbraid', 'wbraid'];
   const adIds = (() => {
@@ -97,7 +99,17 @@
     try { const s = JSON.parse(sessionStorage.getItem('bb_ad') || '{}'); AD_KEYS.forEach(k => { if (ok(s[k])) ids[k] = s[k]; }); } catch (e) {}
     let fresh = false;
     try { const q = new URLSearchParams(location.search); AD_KEYS.forEach(k => { const v = q.get(k); if (ok(v)) { ids[k] = v; fresh = true; } }); } catch (e) {}
-    if (fresh) { try { sessionStorage.setItem('bb_ad', JSON.stringify(ids)); } catch (e) {} }
+    if (fresh) {
+      try { sessionStorage.setItem('bb_ad', JSON.stringify(ids)); } catch (e) {}
+      try { localStorage.setItem('bb_ad', JSON.stringify({ t: Date.now(), ids })); } catch (e) {}
+    } else if (!AD_KEYS.some(k => ids[k])) {
+      // New tab or later visit: the copy kept on this device, if it is under 30 days old.
+      try {
+        const kept = JSON.parse(localStorage.getItem('bb_ad') || 'null');
+        if (kept && Date.now() - kept.t < 30 * 864e5) AD_KEYS.forEach(k => { if (ok(kept.ids && kept.ids[k])) ids[k] = kept.ids[k]; });
+        else if (kept) localStorage.removeItem('bb_ad');
+      } catch (e) {}
+    }
     // Later page or later visit: Google's own first-party cookie from the conversion linker, "GCL.<time>.<gclid>".
     if (!ids.gclid) { const m = document.cookie.match(/(?:^|; )_gcl_aw=GCL\.\d+\.([\w.-]{10,400})/); if (m) ids.gclid = m[1]; }
     return ids;
