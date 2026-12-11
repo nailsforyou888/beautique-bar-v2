@@ -87,6 +87,29 @@ components:
             type: string
             description: 'e.g. 19:00 for 7 pm'
             pattern: '^([01]\d|2[0-3]):[0-5]\d$'
+      - name: holiday_hours
+        label: Holiday hours
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{date}"
+        fields:
+          - name: date
+            label: Date
+            type: date
+            required: true
+          - name: closed
+            label: Closed all day
+            type: boolean
+          - name: open
+            label: Opens (24-hour, leave empty if closed)
+            type: string
+            description: 'e.g. 10:00'
+          - name: close
+            label: Closes (24-hour, leave empty if closed)
+            type: string
+            description: 'e.g. 18:00 for 6 pm'
 
 content:
   - name: prices-yonge

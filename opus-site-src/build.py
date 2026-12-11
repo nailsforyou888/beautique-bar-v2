@@ -37,6 +37,13 @@ def hours_inline(k):
     return ' · '.join(f'{d} {t}' for d, t in hours_rows(k))
 def hours_dl(k):
     return '<ul class="hours">' + ''.join(f'<li><span>{d}</span><span>{t}</span></li>' for d, t in hours_rows(k)) + '</ul>'
+def holiday_rows(k):
+    """Upcoming holiday hours from content/salons.yml, e.g. ('Thu Dec 24', '10 am – 6 pm') or ('Fri Dec 25', 'Closed')."""
+    return [(f'{d:%a} {d:%b} {d.day}', 'Closed' if o is None else f'{_t(o)} – {_t(c)}') for d, o, c in HOLIDAY[k]]
+def holiday_inline(k):
+    return ' · '.join(f'{d} {t}' for d, t in holiday_rows(k))
+def holiday_dl(k):
+    return '<ul class="hours">' + ''.join(f'<li><span>{d}</span><span>{t}</span></li>' for d, t in holiday_rows(k)) + '</ul>'
 
 PHOTO_BRIEF = {'yonge': 'REAL — owner photo, colour-corrected.',
                'warden': 'REAL — owner photo, Bridlewood interior.'}
@@ -409,6 +416,8 @@ def business_ld(k):
          'address': {'@type': 'PostalAddress', 'streetAddress': street, 'addressLocality': l['locality'], 'addressRegion': 'ON',
                      'postalCode': l['postal'], 'addressCountry': 'CA'},
          'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': days, 'opens': o, 'closes': c} for _, days, o, c in HOURS[k]],
+         **({'specialOpeningHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'validFrom': d.isoformat(), 'validThrough': d.isoformat(),
+                                                    'opens': o or '00:00', 'closes': c or '00:00'} for d, o, c in HOLIDAY[k]]} if HOLIDAY[k] else {}),
          'geo': {'@type': 'GeoCoordinates', 'latitude': l['geo'][0], 'longitude': l['geo'][1]},
          'hasMap': gmaps, 'sameAs': [gmaps, l['ig']] + [u for u in (l['fb'], l['fresha']) if u],
          'parentOrganization': {'@id': f'{SITE_URL}/#organization'},
@@ -1170,7 +1179,7 @@ def faq_items(k):
     first = lambda *names: next(((n, p) for n in names for i in all_items(k) if i['name'] == n and (p := i['price'])), None)
     contact = f'call {l["phone"]}' + (f', text {l["text"]}' if l['text'] != l['phone'] else '')
     qs = [('Do you take walk-ins?', 'Yes. Walk-ins are welcome. Booking ahead secures your preferred time and technician.'),
-          ('What are your hours?', hours_inline(k).replace(' · ', '. ') + '.'),
+          ('What are your hours?', hours_inline(k).replace(' · ', '. ') + '.' + (f' Holiday hours: {holiday_inline(k).replace(" · ", ", ")}.' if HOLIDAY[k] else '')),
           ('How do I book?', f'Book online with Fresha, {contact}, or message us on WhatsApp.'),
           ('Where are you?', f'{l["street"]}, {l["city"]}. {l["where"]}')]
     # Answer page (Growth HQ Q261106-8, approved by the owner): prices follow the menu file; left out if any is missing.
@@ -1273,6 +1282,7 @@ for k, l in LOC.items():
     <div><dt>Text</dt><dd><a href="{l["text_tel"]}">{e(l["text"])}</a></dd></div>
     <div><dt>WhatsApp</dt><dd><a href="{WA}" target="_blank" rel="noopener">Message us — quick answers on prices &amp; hours</a></dd></div>
     <div><dt>Hours</dt><dd>{hours_dl(k)}</dd></div>
+    {f'<div><dt>Holiday hours</dt><dd>{holiday_dl(k)}</dd></div>' if HOLIDAY[k] else ''}
     <div><dt>Walk-ins</dt><dd>Welcome — booking ahead secures your time and technician.</dd></div>
   </dl>
   <div class="facts-actions"><a class="btn-solid" href="{e(l["book"])}" target="_blank" rel="noopener">Book {e(l["name"])} <span aria-hidden="true">↗</span></a>
@@ -1460,7 +1470,7 @@ add('/back/', winback_landing())
 def contact_col(l):
     return f'''<div class="ct-col"><p class="eyebrow">{e(l["area"])}</p><h2>{e(l["name"])}</h2><p class="addr">{e(l["addr"])}</p>
     <ul class="ct-list"><li><span>Call</span><a href="{l["tel"]}">{e(l["phone"])}</a></li><li><span>Text</span><a href="{l["text_tel"]}">{e(l["text"])}</a></li><li><span>WhatsApp</span><a href="{WA}" data-bb-salon="{'yonge' if l['id'] == 'yonge' else 'bridlewood'}" target="_blank" rel="noopener">Message us ↗</a></li><li><span>Email</span><a href="mailto:{EMAILS[l["id"]]}">{EMAILS[l["id"]]}</a></li>
-    <li><span>Book</span><a href="{e(l["book"])}" target="_blank" rel="noopener">Book online with Fresha ↗</a></li><li><span>Visit</span><a href="{e(l["maps"])}" target="_blank" rel="noopener">Directions ↗</a></li><li><span>Hours</span><em class="ct-val">{e(hours_inline(l["id"]))}</em></li></ul></div>'''
+    <li><span>Book</span><a href="{e(l["book"])}" target="_blank" rel="noopener">Book online with Fresha ↗</a></li><li><span>Visit</span><a href="{e(l["maps"])}" target="_blank" rel="noopener">Directions ↗</a></li><li><span>Hours</span><em class="ct-val">{e(hours_inline(l["id"]))}</em></li>{f'<li><span>Holidays</span><em class="ct-val">{e(holiday_inline(l["id"]))}</em></li>' if HOLIDAY[l["id"]] else ''}</ul></div>'''
 # ---- /gallery/ (new page) -------------------------------------------------------------------
 add('/gallery/', page('/gallery/', 'Gallery | Beautique Bar', 'Recent nail sets by Beautique Bar technicians at Yonge & York Mills and Bridlewood Mall.', f'''
 {hero([('Home','/'),('Gallery',None)], 'Our work.', f'Recent sets by our technicians, with a new one added every week. See more at <a href="{IG}" target="_blank" rel="noopener">@beautiquebar88</a> and <a href="{IG_YONGE}" target="_blank" rel="noopener">@beautiquebar_onyonge</a>.')}

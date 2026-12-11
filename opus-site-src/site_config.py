@@ -59,6 +59,8 @@ HOURS = {  # owner-supplied, 24 Sep 2026
   'warden': [('Mon–Fri', ['Monday','Tuesday','Wednesday','Thursday','Friday'], '10:00', '20:00'), ('Sat', ['Saturday'], '09:00', '19:00'), ('Sun', ['Sunday'], '11:00', '18:00')],
 }
 
+HOLIDAY = {'yonge': [], 'warden': []}   # (date, open, close) or (date, None, None) for closed; from content/salons.yml
+
 EMAIL_Y = 'beautiquebar.yonge@gmail.com'      # Yonge & York Mills
 EMAIL_W = 'beautiquebar88@gmail.com'          # Bridlewood Mall
 EMAILS = {'yonge': EMAIL_Y, 'warden': EMAIL_W}
@@ -101,6 +103,29 @@ def _load_salons():
                     raise SystemExit(f'content/salons.yml: {k} hours row "{h.get("label")}" has no days ticked')
                 rows.append((str(h.get('label') or days[0][:3]).strip(), days, o, cl))
             HOURS[k] = rows
+        if c.get('holiday_hours'):
+            import datetime as _dt
+            try:
+                from zoneinfo import ZoneInfo
+                today = _dt.datetime.now(ZoneInfo('America/Toronto')).date()
+            except Exception:
+                today = _dt.date.today()
+            rows = []
+            for h in c['holiday_hours']:
+                try:
+                    day = h['date'] if isinstance(h['date'], _dt.date) else _dt.date.fromisoformat(str(h['date']).strip())
+                except Exception:
+                    raise SystemExit(f'content/salons.yml: {k} holiday date "{h.get("date")}" must look like 2026-12-24')
+                if day < today:
+                    continue
+                if h.get('closed'):
+                    rows.append((day, None, None)); continue
+                o, cl = str(h.get('open') or '').strip(), str(h.get('close') or '').strip()
+                for t in (o, cl):
+                    if not re.fullmatch(r'([01]\d|2[0-3]):[0-5]\d', t):
+                        raise SystemExit(f'content/salons.yml: {k} holiday {day} time "{t}" must look like 10:00 or 19:00 (or tick closed)')
+                rows.append((day, o, cl))
+            HOLIDAY[k] = sorted(rows)
 
 _load_salons()
 EMAIL_Y, EMAIL_W = EMAILS['yonge'], EMAILS['warden']
