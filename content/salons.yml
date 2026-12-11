@@ -27,7 +27,7 @@ yonge:
   - date: 2026-12-25
     closed: true
   - date: 2026-12-26
-    open: "09:00"
+    open: "10:00"
     close: "19:00"
   - date: 2026-12-31
     open: "10:00"
