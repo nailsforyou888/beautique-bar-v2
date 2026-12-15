@@ -4,6 +4,12 @@
 # To remove a photo from the gallery, delete its entry here (the image files can stay).
 # drive_id = the Google Drive file it came from (the weekly Tuesday task uses it to never post the same photo twice).
 photos:
+- file: burgundy-bows-and-stars
+  width: 1536
+  height: 1475
+  caption: Burgundy bows and stars
+  drive_id: 1-YajkOKCz1Cj-DcHF6EVmwu1Sbo6kJtf
+  added: '2026-12-15'
 - file: glossy-red-almond
   width: 1536
   height: 1434
