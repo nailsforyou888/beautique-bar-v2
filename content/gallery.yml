@@ -4,6 +4,12 @@
 # To remove a photo from the gallery, delete its entry here (the image files can stay).
 # drive_id = the Google Drive file it came from (the weekly Tuesday task uses it to never post the same photo twice).
 photos:
+- file: pink-ombre-with-cherries
+  width: 722
+  height: 709
+  caption: Pink ombre with cherries
+  drive_id: 1peAdQYcFyAii34QE7JsAduJ-0d0ydgPE
+  added: '2026-12-22'
 - file: burgundy-bows-and-stars
   width: 1536
   height: 1475
