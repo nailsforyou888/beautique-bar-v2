@@ -124,7 +124,7 @@ Sleeping in a way that protects your eyelash extensions can prevent unnecessary 
 
 ### Sleeping with Eyelash Extensions: Best Practices
 1. **Back or Side Sleeping**: Try to sleep on your back or side to avoid crushing your lashes against your pillow.
-2. **Silk Pillowcases**: These cause less friction and are less likely to catch on your eyelashes thanthan cotton.
+2. **Silk Pillowcases**: These cause less friction and are less likely to catch on your eyelashes than cotton.
 3. **Eye Masks**: A well-fitted eye mask can provide protection as long as it doesn't press too tightly against the lashes.
 4. **Avoid Rubbing Your Eyes**: Even when sleeping, try to keep your hands away from your eyes to prevent damaging your extensions.
 
