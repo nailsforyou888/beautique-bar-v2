@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Welcome back | 15% off at Beautique Bar on Yonge</title>
-<meta name="description" content="15% off one service of $50 or more at Beautique Bar on Yonge, Yonge &amp; York Mills. Code COMEBACK15.">
+<title>Welcome back | Beautique Bar on Yonge</title>
+<meta name="description" content="Book your next visit at Beautique Bar on Yonge, Yonge &amp; York Mills, online or by phone.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Beautique Bar">
 <meta property="og:locale" content="en_CA">
-<meta property="og:title" content="Welcome back | 15% off at Beautique Bar on Yonge">
-<meta property="og:description" content="15% off one service of $50 or more at Beautique Bar on Yonge, Yonge &amp; York Mills. Code COMEBACK15.">
+<meta property="og:title" content="Welcome back | Beautique Bar on Yonge">
+<meta property="og:description" content="Book your next visit at Beautique Bar on Yonge, Yonge &amp; York Mills, online or by phone.">
 <meta property="og:url" content="https://beautiquebar.com/yback/">
 <meta property="og:image" content="https://beautiquebar.com/img/og-default.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,8 +22,8 @@
 <meta property="og:image:alt" content="Beautique Bar — nails at Yonge &amp; York Mills and Bridlewood Mall">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#211e1a">
-<link rel="stylesheet" href="/opus.css?v=12">
-<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/opus.css?v=13">
+<link rel="stylesheet" href="/site.css?v=13">
 <style>.ig{max-width:440px;min-height:100vh;min-height:100svh;margin:0 auto;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
 .ig .lockup{width:156px}
 .ig h1{font-size:32px;line-height:1.1;margin-top:16px}
@@ -41,9 +41,6 @@
 .ig-foot{margin-top:auto;padding-top:14px;text-align:center}
 @media (min-width:721px){.ig{justify-content:center}.ig-foot{margin-top:0}}
 .wb-offer{font-size:16px;line-height:1.5;margin-top:12px}
-.wb-code{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:14px 16px;border:1px dashed currentColor}
-.wb-code strong{font-size:24px;letter-spacing:.12em}
-.wb-copy{min-height:44px;padding:0 16px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .wb-how{font-size:14px;line-height:1.5;margin-top:10px}
 .wb-fine{font-size:12.5px;opacity:.75;margin-top:14px;line-height:1.5}</style>
 <script>(() => {
@@ -53,13 +50,7 @@
     const a = ev.target.closest && ev.target.closest('[data-wb]');
     if (!a) return;
     const kind = a.dataset.wb;
-    if (kind === 'copy') {
-      const done = () => { a.textContent = 'Copied'; };
-      try { navigator.clipboard.writeText('COMEBACK15').then(done, done); } catch (_) { done(); }
-      dl.push({event: 'winback_code_copy', campaign: 'comeback15_yonge'});
-    } else {
-      dl.push({event: 'bb_' + kind, bb_salon: 'yonge', bb_link: a.href, bb_placement: 'winback'});
-    }
+    dl.push({event: 'bb_' + kind, bb_salon: 'yonge', bb_link: a.href, bb_placement: 'winback'});
   }, true);
 })();</script>
 </head>
@@ -67,14 +58,13 @@
 <main class="ig" id="main">
   <span class="lockup" role="img" aria-label="Beautique Bar"></span>
   <h1>Welcome back.</h1>
-  <p class="wb-offer">We’ve missed you. Take <strong>15% off</strong> one service of $50 or more at Beautique Bar on Yonge.</p>
-  <div class="wb-code"><strong>COMEBACK15</strong><button type="button" class="wb-copy" data-wb="copy">Copy code</button></div>
-  <p class="wb-how">Book online or call, then mention the code at the front desk when you pay.</p>
+  <p class="wb-offer">The 15% off offer from our text has ended. We’d still love to see you at Beautique Bar on Yonge.</p>
+  <p class="wb-how">Book online or give us a call.</p>
   <div class="ig-actions">
     <a class="btn-solid" href="https://www.fresha.com/a/beautique-bar-on-yonge-toronto-3430-yonge-street-e0fzhnga/booking?menu=true" target="_blank" rel="noopener" data-wb="book">Book now <span aria-hidden="true">↗</span></a>
     <a class="ig-call" href="tel:+14164847788" data-wb="call">Call 416-484-7788</a>
   </div>
-  <p class="wb-fine">Valid on services until November 29, 2026, at Beautique Bar on Yonge only. One use per client. Applies to one service priced $50 or more, not the whole bill. 3430 Yonge Street, at York Mills, Toronto, ON. Open 7 days.</p>
+  <p class="wb-fine">3430 Yonge Street, at York Mills, Toronto, ON. Open 7 days.</p>
 </main>
 </body>
 </html>

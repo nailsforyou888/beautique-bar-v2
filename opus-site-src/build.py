@@ -19,7 +19,7 @@ import markdown
 
 SRC = Path(__file__).resolve().parent
 OUT = SRC.parent / 'opus-design-v1'
-VERSION = '12'
+VERSION = '13'
 e = html.escape
 CUR = ' aria-current="page"'
 LAZY = ' loading="lazy"'
@@ -1320,6 +1320,8 @@ IG_CSS = '''.ig{max-width:440px;min-height:100vh;min-height:100svh;margin:0 auto
 .ig h1{font-size:32px;line-height:1.1;margin-top:16px}
 .ig-where{font-size:14.5px;margin-top:6px}
 .ig .hours{margin-top:12px;gap:2px;font-size:14.5px;line-height:1.5}
+.ig-hol{margin-top:14px}
+.ig .ig-hol+.hours{margin-top:4px}
 .ig-prices{margin-top:18px}
 .ig-prices .eyebrow{margin-bottom:6px}
 .ig .mn-list li{padding:6px 0;line-height:1.5}
@@ -1375,6 +1377,7 @@ def ig_landing(k):
   <h1>{e(l["long"])}</h1>
   <p class="ig-where">{e(l["street"])}, at York Mills{' · Open 7 days' if len(days) == 7 else ''}</p>
   {hours_dl(k)}
+  {f'<p class="eyebrow ig-hol">Holiday hours</p>{holiday_dl(k)}' if HOLIDAY[k] else ''}
   <section class="ig-prices" aria-labelledby="ig-prices-h">
     <p class="eyebrow" id="ig-prices-h">Prices</p>
     <ul class="mn-list">{''.join(rows)}</ul>
@@ -1397,14 +1400,11 @@ add('/ig/yonge/', ig_landing('yonge'))
 # Reached only from the win-back text message: beautiquebar.com/back 302s here with
 # utm_source=sms&utm_medium=text&utm_campaign=comeback15 (opus-design-v1/_redirects), so GA4 credits the visit to the text.
 # Linked from nowhere on the site; make_production.py keeps it noindex, nofollow and out of the sitemap.
-# GTM (production) receives winback_view on load, winback_code_copy on Copy, and the usual
+# GTM (production) receives winback_view on load and the usual
 # bb_book / bb_call (bb_salon 'bridlewood', bb_placement 'winback') so the existing GA4/Ads wiring counts them.
-WB_CODE, WB_ENDS = 'COMEBACK15', 'November 15, 2026'
+# The offer ended November 15, 2026: the page stays up for people who open the old text, without the code or discount.
 WB_CSS = IG_CSS + '''
 .wb-offer{font-size:16px;line-height:1.5;margin-top:12px}
-.wb-code{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:14px 16px;border:1px dashed currentColor}
-.wb-code strong{font-size:24px;letter-spacing:.12em}
-.wb-copy{min-height:44px;padding:0 16px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .wb-how{font-size:14px;line-height:1.5;margin-top:10px}
 .wb-fine{font-size:12.5px;opacity:.75;margin-top:14px;line-height:1.5}'''
 WB_JS = '''(() => {
@@ -1414,20 +1414,14 @@ WB_JS = '''(() => {
     const a = ev.target.closest && ev.target.closest('[data-wb]');
     if (!a) return;
     const kind = a.dataset.wb;
-    if (kind === 'copy') {
-      const done = () => { a.textContent = 'Copied'; };
-      try { navigator.clipboard.writeText('%s').then(done, done); } catch (_) { done(); }
-      dl.push({event: 'winback_code_copy', campaign: 'comeback15'});
-    } else {
-      dl.push({event: 'bb_' + kind, bb_salon: 'bridlewood', bb_link: a.href, bb_placement: 'winback'});
-    }
+    dl.push({event: 'bb_' + kind, bb_salon: 'bridlewood', bb_link: a.href, bb_placement: 'winback'});
   }, true);
 })();'''
 
 def winback_landing():
     l = LOC['warden']
-    path, title = '/back/', 'Welcome back | 15% off at Beautique Bar Bridlewood'
-    desc = f'15% off your next visit of $50 or more at Beautique Bar & Nails For You, Bridlewood Mall. Code {WB_CODE}.'
+    path, title = '/back/', 'Welcome back | Beautique Bar Bridlewood'
+    desc = 'Book your next visit at Beautique Bar & Nails For You, Bridlewood Mall, online or by phone.'
     return f'''<!doctype html>
 <html lang="en-CA">
 <head>
@@ -1443,20 +1437,19 @@ def winback_landing():
 <link rel="stylesheet" href="/opus.css?v={VERSION}">
 <link rel="stylesheet" href="/site.css?v={VERSION}">
 <style>{WB_CSS}</style>
-<script>{WB_JS % WB_CODE}</script>
+<script>{WB_JS}</script>
 </head>
 <body class="ig-page">
 <main class="ig" id="main">
   <span class="lockup" role="img" aria-label="Beautique Bar"></span>
   <h1>Welcome back.</h1>
-  <p class="wb-offer">We’ve missed you. Take <strong>15% off</strong> your next visit of $50 or more at Beautique Bar &amp; Nails For You, {e(l["name"])}.</p>
-  <div class="wb-code"><strong>{WB_CODE}</strong><button type="button" class="wb-copy" data-wb="copy">Copy code</button></div>
-  <p class="wb-how">Enter the code at checkout when you book online, or mention it at the front desk.</p>
+  <p class="wb-offer">The 15% off offer from our text has ended. We’d still love to see you at Beautique Bar &amp; Nails For You, {e(l["name"])}.</p>
+  <p class="wb-how">Book online or give us a call.</p>
   <div class="ig-actions">
     <a class="btn-solid" href="{e(l["book"])}" target="_blank" rel="noopener" data-wb="book">Book now <span aria-hidden="true">↗</span></a>
     <a class="ig-call" href="{l["tel"]}" data-wb="call">Call {e(l["phone"])}</a>
   </div>
-  <p class="wb-fine">Valid on services until {WB_ENDS}. One use per client, minimum sale $50. {e(l["addr"])}.</p>
+  <p class="wb-fine">{e(l["addr"])}. Open 7 days.</p>
 </main>
 </body>
 </html>

@@ -34,7 +34,7 @@ For those with sensitive skin, the key to effective facial hair removal is choos
 5. **At-Home Laser Hair Removal Devices**: Many of these devices have settings for sensitive skin, but it is still essential to do a patch test and set the device according to your skin's tolerance.
 6. **Professional Laser Hair Removal**: Getting laser treatments from qualified technicians who understand sensitive skin can reduce the risk of burns and irritation.
 
-It'sDoing a patch test before trying a new hair removal method is always recommended and following up with a soothing moisturizer or aloe vera gel post-treatment. Keep the skin well-protected from the sun, as many hair removal processes can make your skin more susceptible to UV damage.
+Doing a patch test before trying a new hair removal method is always recommended and following up with a soothing moisturizer or aloe vera gel post-treatment. Keep the skin well-protected from the sun, as many hair removal processes can make your skin more susceptible to UV damage.
 
 ## How Do At-Home Hair Removal Devices Compare to Professional Treatments?
 At-home hair removal devices have gained popularity for their convenience and privacy, but how do they stack up against professional treatments?

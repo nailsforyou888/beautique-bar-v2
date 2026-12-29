@@ -336,7 +336,7 @@ body.show-notes .window::after{bottom:auto;top:100px}
   .ft-grid,.ft-locs{grid-template-columns:1fr}
   .ft-nav{grid-template-columns:1fr 1fr}
 }
-@media (max-width:420px){.book-btn{font-size:10.5px;padding:10px 11px}.wordmark{font-size:20px}}
+@media (max-width:420px){.book-btn{font-size:12px;padding:10px 11px}.wordmark{font-size:20px}}
 .wordmark{white-space:nowrap}
 .bk-short{display:none}
 @media (max-width:520px){.bk-full{display:none}.bk-short{display:inline}.book-btn{padding:10px 14px}}
@@ -370,7 +370,7 @@ body.show-notes .window::after{bottom:auto;top:100px}
   .lightbox[open]{padding:56px 12px 20px}
   .lb-prev,.lb-next{top:auto;bottom:10px;transform:none}
 }
-@media (max-width:520px){.work-grid{columns:2;column-gap:12px}.work-grid .wk{margin-bottom:20px}.wk figcaption{font-size:10px;letter-spacing:.12em}}
+@media (max-width:520px){.work-grid{columns:2;column-gap:12px}.work-grid .wk{margin-bottom:20px}.wk figcaption{font-size:12px;letter-spacing:.06em}}
 @media (prefers-reduced-motion:reduce){.wk img{transition:none}.wk a:hover img{transform:none}}
 
 /* ---- Logo: the BB seal from the brand book (seal-ink.png used as a mask so it takes the header's ink or paper tone) ---- */
@@ -434,3 +434,17 @@ body.show-notes .window::after{bottom:auto;top:100px}
   body.inner .site-footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){.m-bar{transition:none}}
+
+/* Phones: small capitals never go under 12px, and the smallest phones (320px) keep the whole header on screen. */
+@media (max-width:520px){
+  .eyebrow,.menu-btn,.book-btn,.story-text .num,.service .n,figcaption,.quote-line li span,.nail-index span,.ft-base,.lightbox p{font-size:12px}
+  .foot-links a{padding:10px 0;margin:-10px 0}
+}
+@media (max-width:350px){
+  .site-header{padding:0 16px}
+  .hdr-actions{gap:10px}
+  .kicker.eyebrow{letter-spacing:.14em}
+  .look-head{grid-template-columns:minmax(0,1fr)}
+  .r-right{right:26px}
+  .book-btn{padding:10px 12px;letter-spacing:.08em}
+}
